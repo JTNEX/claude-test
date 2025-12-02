@@ -47,9 +47,29 @@ simple-chat-app/
 
 ### Backend
 
+1. 環境変数の設定
 ```bash
 cd backend
+cp .env.example .env
+# .envファイルを編集してデータベースとRedisの接続情報を設定
+```
+
+2. 依存関係のインストール
+```bash
 npm install
+```
+
+3. データベースのセットアップ
+```bash
+# PostgreSQLデータベースを作成
+createdb simple_chat
+
+# マイグレーション実行
+npm run migrate
+```
+
+4. サーバー起動
+```bash
 npm run dev  # 開発モード
 npm run build  # プロダクションビルド
 npm start  # プロダクション実行
@@ -69,6 +89,7 @@ npm run build  # プロダクションビルド
 ### Backend
 - `npm run dev` - 開発サーバー起動(ホットリロード)
 - `npm run build` - TypeScriptビルド
+- `npm run migrate` - データベースマイグレーション実行
 - `npm run lint` - ESLint実行
 - `npm run format` - Prettierでフォーマット
 - `npm run type-check` - 型チェックのみ
